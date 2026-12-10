@@ -163,6 +163,20 @@ body.host{overflow:hidden}
 .notes .st b{color:var(--pink)}
 .notes .t{font:400 22px 'Bebas Neue';letter-spacing:.08em;color:var(--tan)}
 .notes p{margin:4px 0 0;line-height:1.4}
+.steps{list-style:none;counter-reset:s;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 56px;background:rgba(255,255,255,.08);border-radius:14px;font-size:17px;line-height:1.3;color:#f3e3d6}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--pink);color:var(--wine);font:400 22px/32px 'Bebas Neue';text-align:center}
+.pts{text-align:center;font-weight:600;margin:4px 0 10px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:3vh;width:100%}
+.cb{background:rgba(74,26,40,.08);border-radius:16px;padding:1.6vh 1.4vw}
+.cb>b{display:block;font:400 min(4vh,2.6vw) 'Bebas Neue';letter-spacing:.06em;color:var(--wine);margin-bottom:1vh}
+.cb div{font-weight:700;font-size:min(3vh,1.8vw);margin-top:1vh}
+.cb small{display:block;font-weight:500;font-size:min(2.3vh,1.4vw);opacity:.75;line-height:1.25}
+.pd{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;margin-top:4vh;width:100%}
+.pd div{background:rgba(74,26,40,.08);border-radius:16px;padding:2vh 1.2vw;opacity:.55}
+.pd div.on{background:var(--wine);color:var(--cream);opacity:1;transform:scale(1.05)}
+.pd b{display:block;font:400 min(6vh,3.6vw) 'Bebas Neue';letter-spacing:.05em}
+.pd span{font-size:min(2.4vh,1.5vw);line-height:1.25;display:block}
 </style>
 </head>
 <body>
@@ -170,39 +184,39 @@ body.host{overflow:hidden}
 <script>
 /* ============ DATA ============ */
 const CARDS=[
- {id:'t1',g:'T',name:'Smart building & data',sub:'Sensors, predictive maintenance, digital twin'},
- {id:'t2',g:'T',name:'Flexible space',sub:'Hybrid timetables, rooms that change use'},
- {id:'r1',g:'R',name:'Business continuity',sub:'Backup systems, redundancy, second suppliers'},
- {id:'r2',g:'R',name:'Security & cyber',sub:'Access control, network segmentation, drills'},
- {id:'s1',g:'S',name:'Energy retrofit',sub:'Insulation, heat pumps, solar, shading'},
- {id:'s2',g:'S',name:'Circular & ESG reporting',sub:'Reused materials, CSRD-ready data'}
+ {id:'t1',g:'T',name:'Smart building',sub:'Sensors and data to control heating, rooms and maintenance'},
+ {id:'t2',g:'T',name:'Flexible space',sub:'Rooms that can change use, for example for hybrid teaching'},
+ {id:'r1',g:'R',name:'Business continuity',sub:'Backup plans and a second supplier for when things stop working'},
+ {id:'r2',g:'R',name:'Security',sub:'Protect access, networks and data'},
+ {id:'s1',g:'S',name:'Energy renovation',sub:'Insulation, heat pumps, solar panels, shading'},
+ {id:'s2',g:'S',name:'ESG reporting & reuse',sub:'Data for CSRD reporting and reuse of materials'}
 ];
-const GROUPS={T:'Trends',R:'Risk',S:'Sustainability'};
+const GROUPS={T:'Trends & developments',R:'Risk management',S:'Sustainability'};
 const EVENTS=[
- {n:1,ch:3,tag:'Climate · Energy',head:'Heat dome over Limburg',
-  body:'Maastricht stays above 38 °C for six days. The chillers in the teaching hotel and restaurant run flat out and the day-ahead electricity price triples overnight. By noon the guest rooms are past 28 °C.',
-  w:{t1:2,t2:1,r1:2,r2:0,s1:3,s2:1},th:[10,17],
-  out:{stable:'Load shifted to the cool hours, rooms held at 24 °C. Guests never noticed.',damaged:'Half the rooms close for two afternoons and the energy budget is gone by Thursday.',closed:'The building shuts for the week. Classes go online and the restaurant cancels every booking.'},
-  lesson:'Insulation and energy systems are also risk management. Sustainability pays out when the weather turns.',
-  ask:'Hands up if your building stayed stable. What did you bet on?'},
- {n:2,ch:8,tag:'Risk · Digital',head:'The building goes offline',
-  body:'Ransomware hits the building management system in exam week. Access control, booking and climate control freeze, and the attackers entered through a connected sensor nobody had on the register.',
-  w:{t1:-1,t2:1,r1:3,r2:3,s1:0,s2:0},th:[8,14],
-  out:{stable:'Segmented network, manual fallback ready. Doors open on paper keys within the hour.',damaged:'Exams move to a different campus. Two days of manual workarounds and an angry client.',closed:'Nothing opens, nothing cools, nothing is booked. The press is already at the door.'},
-  lesson:'A trend is double-edged. Every sensor you add is also a door someone can try. Smart building money can cost you here.',
-  ask:'Who put coins on smart building? Did it help or hurt you?'},
- {n:3,ch:5,tag:'Regulation · Supply',head:'The contractor folds',
-  body:'Your only specialist contractor for ventilation goes bankrupt, the same week the auditors ask for CSRD-ready data on energy and materials. Nobody can find the numbers.',
-  w:{t1:1,t2:0,r1:2,r2:0,s1:1,s2:3},th:[8,15],
-  out:{stable:'Second supplier already on contract, data export ready. The audit passes.',damaged:'Ventilation limps along on temporary units and the report goes in late with gaps.',closed:'No ventilation, no report. The inspector closes the kitchens.'},
-  lesson:'Reporting is operations, not paperwork. And a bottleneck supplier needs safeguards (Kraljic).',
-  ask:'Which of your six cards covered this one best?'}
+ {n:1,ch:3,topic:'Sustainability',head:'Heat wave',
+  body:'Maastricht has 38 °C for six days. The school hotel and restaurant need cooling all day and the electricity price is three times higher. Rooms are getting too hot.',
+  w:{t1:2,t2:1,r1:2,r2:0,s1:3,s2:1},th:[13,18],
+  out:{stable:'Cooling runs in the cheap hours. Rooms stay at 24 °C and guests do not notice.',damaged:'Some rooms close for two afternoons. The energy budget is empty by Thursday.',closed:'The building closes for the week. Classes move online and the restaurant cancels all bookings.'},
+  lesson:'Energy measures protect you twice: from the heat and from the high price.',
+  ask:'Show of hands: who stayed Stable? What did you spend most on?'},
+ {n:2,ch:8,topic:'Risk',head:'Cyber attack',
+  body:'Hackers get into the building system through a sensor. Doors, heating and room booking stop working in exam week.',
+  w:{t1:-1,t2:1,r1:3,r2:3,s1:0,s2:0},th:[11,16],
+  out:{stable:'The network is split in parts and a backup plan exists. Doors open with manual keys within an hour.',damaged:'Exams move to another building. Two days of manual work and angry students.',closed:'Doors, heating and booking all stop. The school has to close.'},
+  lesson:'More smart technology also means more risk. Security and a backup plan matter most here.',
+  ask:'Who put coins on Smart building? Did it help or hurt?'},
+ {n:3,ch:5,topic:'Trend',head:'Hybrid study',
+  body:'Half of the students now study from home on most days. Rooms are empty but still heated, and the school wants to use the space in a different way.',
+  w:{t1:2,t2:3,r1:1,r2:0,s1:1,s2:1},th:[10,14],
+  out:{stable:'You turn rooms into study and meeting areas fast. Data shows where people are, so you only heat what is used.',damaged:'Many rooms stay empty and heated. You lose money for weeks before you adjust.',closed:'Rooms are empty, costs stay the same and income drops. Nobody knows how the building is used.'},
+  lesson:'When people use the building differently, flexible rooms and good data decide how fast you can adapt.',
+  ask:'Which measure would you have wanted more of?'}
 ];
-const CAP=4,TOTAL=10,QCH=2;
-const cardName=id=>CARDS.find(c=>c.id===id).name;
-const topCards=ev=>{const m=Math.max(...Object.values(ev.w));return CARDS.filter(c=>ev.w[c.id]===m)};
-function totals(evs){const t={};CARDS.forEach(c=>t[c.id]=evs.reduce((a,e)=>a+e.w[c.id],0));return t}
-function bestCard(evs){return Object.entries(totals(evs)).sort((a,b)=>b[1]-a[1])[0][0]}
+const CAP=4,START=10;
+const POINTS={stable:2,damaged:1,closed:0};
+const LV={stable:'Stable',damaged:'Damaged',closed:'Closed'};
+const LVTXT={stable:'The building keeps running',damaged:'You lose some days',closed:'The building has to close'};
+const KEY='rf8';
 
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
@@ -211,10 +225,10 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const fmt=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const emptyAlloc=()=>({t1:0,t2:0,r1:0,r2:0,s1:0,s2:0});
+const cardName=id=>CARDS.find(c=>c.id===id).name;
 function score(ev,a){return CARDS.reduce((s,c)=>s+(a[c.id]||0)*ev.w[c.id],0)}
-function maxScore(ev){let m=0,left=TOTAL;for(const w of Object.values(ev.w).sort((a,b)=>b-a)){const k=Math.min(CAP,left);m+=Math.max(w,0)*k;left-=k;if(left<=0)break}return m}
+function maxScore(ev){let m=0,left=START;for(const w of Object.values(ev.w).sort((a,b)=>b-a)){const k=Math.min(CAP,left);m+=Math.max(w,0)*k;left-=k;if(left<=0)break}return m}
 function level(ev,s){return s<ev.th[0]?'closed':s<ev.th[1]?'damaged':'stable'}
-const LV={stable:'Stable',damaged:'Damaged',closed:'Closed'};
 function staticBurst(ms,cb){
   if(reduce){cb&&cb();return}
   const c=document.createElement('canvas');c.className='static';c.width=120;c.height=90;document.body.appendChild(c);
@@ -222,7 +236,7 @@ function staticBurst(ms,cb){
   (function f(t){for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255|0;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}
     g.putImageData(id,0,0);if(t-t0<ms)requestAnimationFrame(f);else{c.remove();cb&&cb()}})(t0);
 }
-function tvHTML(inner,sub){
+function tvHTML(inner){
   return `<div class="tv"><i class="ant a1"></i><i class="ant a2"></i>
   <div class="tvbody"><div class="bezel"><div class="crt">${inner}</div></div>
   <div class="side"><b class="knob" style="--r:25deg"></b><b class="knob" style="--r:-40deg"></b><div class="dials"><i></i><i></i></div><div class="grille"></div></div></div>
@@ -230,127 +244,120 @@ function tvHTML(inner,sub){
 }
 
 /* ============ STUDENT APP ============ */
-let S=store.get('rf6',null)||{alloc:emptyAlloc(),locked:false,seen:[],screen:'intro',ev:0,ch:1,rev:[]};
-S.pred=S.pred||{};S.q=S.q||null;
-const save=()=>store.set('rf6',S);
+let S=store.get(KEY,null)||{alloc:emptyAlloc(),locked:false,done:[],snap:{},screen:'intro',ev:0,ch:1,budget:START,actDone:false,msg:''};
+const save=()=>store.set(KEY,S);
 const used=()=>Object.values(S.alloc).reduce((a,b)=>a+b,0);
-
-function coinRow(left){let h='';for(let i=0;i<TOTAL;i++)h+=`<i class="coin ${i<left?'':'off'}"></i>`;return h}
+function coinRow(left,total){let h='';for(let i=0;i<total;i++)h+=`<i class="coin ${i<left?'':'off'}"></i>`;return h}
 
 function vIntro(){
-  app.innerHTML=`<div class="wrap fade"><div class="hero"><div class="script">Resilience</div>
-  ${tvHTML(`<div><h2>Which building<br>survives?</h2><small>Hotel Management School · Maastricht</small></div>`)}
+  app.innerHTML=`<div class="wrap fade"><div class="hero"><div class="script">Ready?</div>
+  ${tvHTML(`<div><h2>Will our<br>building survive?</h2><small>Hotel Management School · Maastricht</small></div>`)}
   <div class="sign">Channel Six</div></div>
-  <p class="lead" style="text-align:center;margin-top:22px">You get 10 coins and six ways to protect the building. Then the news comes in.</p></div>
-  <div class="dock"><button class="btn" data-go="alloc">Tune in</button></div>`;
+  <ol class="steps"><li>You are the facility manager of this building. You have ${START} coins.</li><li>Spend some coins now to prevent problems. Keep the rest as a reserve.</li><li>Three problems hit the building. Use your reserve to fight them.</li></ol></div>
+  <div class="dock"><button class="btn" data-go="alloc">Start</button></div>`;
 }
 
 function vAlloc(){
-  const left=TOTAL-used();let h=`<div class="wrap fade"><div class="top"><div class="script">Your fund</div><div class="coins" title="coins left">${coinRow(left)}</div></div>
-  <p class="lead">Place all 10 coins across the six cards. Maximum ${CAP} on a single card. You can't buy everything.</p><div class="panel">`;
+  const act=S.screen==='act',left=S.budget-used();
+  const evr=EVENTS[S.ev];
+  const lead=act
+   ?`<b>${evr.head}</b> is hitting the building. You have <b>${left} coin${left===1?'':'s'}</b> in reserve. Use them now to fight it, or keep some for the next problem. Coins you already spent stay where they are.`
+   :`You have <b>${S.budget} coins</b>. Spend some on the six measures to <b>prevent problems</b>, maximum ${CAP} per measure.<br>Coins you do not spend stay in your <b>reserve</b>. You can use them later, when a problem hits.`;
+  let h=`<div class="wrap fade"><div class="top"><div class="script">${act?'Respond':'Prevent'}</div><div class="coins" title="coins left">${coinRow(left,S.budget)}</div></div>
+  <p class="lead">${lead}</p><div class="panel">`;
   let last='';
   for(const c of CARDS){
     if(c.g!==last){h+=`<div class="grp"><b>${c.g}</b>${GROUPS[c.g]}</div>`;last=c.g}
     const n=S.alloc[c.id];
     h+=`<div class="row"><div class="rt"><b>${c.name}</b><small>${c.sub}</small></div>
-    <div><div class="step"><button data-c="${c.id}" data-d="-1" ${n<=0?'disabled':''} aria-label="remove coin">−</button><span class="n">${n}</span><button data-c="${c.id}" data-d="1" ${(n>=CAP||left<=0)?'disabled':''} aria-label="add coin">+</button></div>
+    <div><div class="step"><button data-c="${c.id}" data-d="-1" ${n<=(act&&S.floor?S.floor[c.id]:0)?'disabled':''} aria-label="remove coin">−</button><span class="n">${n}</span><button data-c="${c.id}" data-d="1" ${(n>=CAP||left<=0)?'disabled':''} aria-label="add coin">+</button></div>
     <div class="pips">${Array.from({length:CAP},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></div></div>`;
   }
-  h+=`</div></div><div class="dock"><button class="btn" data-go="lock" ${left?'disabled':''}>${left?left+' coin'+(left>1?'s':'')+' left':'Lock my fund'}</button></div>`;
+  h+=`</div></div><div class="dock"><button class="btn" data-go="lock">${act?(left?'See what happens ('+left+' in reserve)':'See what happens'):(left?'Lock · '+left+' in reserve':'Lock · no reserve')}</button></div>`;
   app.innerHTML=h;
 }
 
 function vDial(msg){
-  const done=S.seen.length;
-  app.innerHTML=`<div class="wrap fade"><div class="top"><div class="script">On air</div></div>
-  <p class="lead">Fund locked. Wait for the Desk to announce a channel, then turn the dial and tune in.</p>
-  ${S.seen.length?'':'<div class="prompt">While you wait: tell your neighbour where your biggest stack is, and why. 30 seconds.</div>'}
+  const n=S.done.length;
+  app.innerHTML=`<div class="wrap fade"><div class="top"><div class="script">Next event</div></div>
+  <p class="lead">Your budget is locked. When your teacher shows a channel number, set it here and press Go.</p>
   <div class="panel"><div class="chbox"><small>Channel</small><div class="bebas">0${S.ch}</div></div>
   <div class="dialrow"><button data-ch="-1" aria-label="channel down">−</button><button data-ch="1" aria-label="channel up">+</button></div>
   <div class="msg" id="msg">${msg||''}</div></div></div>
-  <div class="dock">${done?`<button class="btn ghost" style="margin-bottom:10px" data-go="report">My report</button>`:''}<button class="btn" data-go="tune">Tune in</button></div>`;
+  <div class="dock">${n?`<button class="btn ghost" style="margin-bottom:10px" data-go="report">My score</button>`:''}<button class="btn" data-go="tune">Go</button></div>`;
 }
 
-function vBulletin(ev){
-  const p=S.pred[ev.n];
-  app.innerHTML=`<div class="wrap fade"><div class="panel"><div class="breaking"><i></i>Breaking · Channel 0${ev.ch}</div>
-  <span class="tag">${ev.tag}</span><div class="head">${ev.head}</div><p class="body">${ev.body}</p>
-  <div class="ask">Your call: which card matters most here?</div>
-  <div class="chips">${CARDS.map(c=>`<button class="chip ${p===c.id?'on':''}" data-p="${c.id}">${c.name}</button>`).join('')}</div></div></div>
-  <div class="dock"><button class="btn" data-go="result" ${p?'':'disabled'}>${p?'Check my building':'Pick a card first'}</button></div>`;
+function vEvent(ev){
+  app.innerHTML=`<div class="wrap fade"><div class="panel"><div class="breaking"><i></i>Event ${ev.n} · ${ev.topic}</div>
+  <div class="head">${ev.head}</div><p class="body">${ev.body}</p></div></div>
+  <div class="dock">${(S.budget-used())>0?`<button class="btn" data-go="respond">Use my reserve (${S.budget-used()})</button><button class="btn ghost" style="margin-top:10px" data-go="result">Keep it, see what happens</button>`:`<button class="btn" data-go="result">See what happens</button>`}</div>`;
 }
 
 function vResult(ev){
-  const s=score(ev,S.alloc),lv=level(ev,s),mx=maxScore(ev);
+  const a=S.snap[ev.n]||S.alloc,s=score(ev,a),lv=level(ev,s),mx=maxScore(ev);
   const pct=v=>Math.max(0,Math.min(100,v/mx*100));
   const col={stable:'#2aa07f',damaged:'#f0b13e',closed:'#d94a3d'}[lv];
-  const bars=CARDS.map(c=>{const v=S.alloc[c.id]*ev.w[c.id];const cl=v>0?'pos':v<0?'neg':'zero';
+  const bars=CARDS.map(c=>{const v=a[c.id]*ev.w[c.id];const cl=v>0?'pos':v<0?'neg':'zero';
     return `<div class="bar ${cl}"><span>${c.name}</span><div><i style="width:${Math.min(100,Math.abs(v)/mx*260)}%"></i></div><em>${v>0?'+':''}${v}</em></div>`}).join('');
-  const p=S.pred[ev.n],tops=topCards(ev);const hit=p&&tops.some(c=>c.id===p);
-  const pb=p?`<div class="pred ${hit?'ok':'no'}">${hit?'Good call.':'Not this time.'} You picked ${cardName(p)}. Top card here: ${tops.map(c=>c.name).join(' and ')}.</div>`:'';
-  app.innerHTML=`<div class="wrap fade"><div class="panel"><span class="tag">${ev.head}</span>
+  const nextBtn=(S.done.length>=EVENTS.length?`<button class="btn" data-go="report">My score</button>`:`<button class="btn" data-go="dial">Next event</button>`);
+  app.innerHTML=`<div class="wrap fade"><div class="panel"><span class="tag">Event ${ev.n} · ${ev.head}</span>
   <div class="verdict v-${lv}">${LV[lv]}</div>
+  <p class="pts">${LVTXT[lv]} · +${POINTS[lv]} point${POINTS[lv]===1?'':'s'}</p>
   <div class="meter"><div class="fill" id="fill" style="width:0;background:${col}"></div>
    <div class="tick" style="left:${pct(ev.th[0])}%"><span>Damaged</span></div><div class="tick" style="left:${pct(ev.th[1])}%"><span>Stable</span></div></div>
-  ${pb}<div class="bars">${bars}</div>
+  <div class="ask" style="font-size:22px;margin-top:6px">What your measures did</div>
+  <p class="pts" style="text-align:left;margin:2px 0 6px">+ helped · − made it worse</p>
+  <div class="bars">${bars}</div>
   <p class="outcome">${ev.out[lv]}</p>
-  <div class="lesson"><b>Takeaway.</b> ${ev.lesson}</div></div></div>
-  <div class="dock"><button class="btn" data-go="dial">Back to the dial</button></div>`;
+  <div class="lesson"><b>Remember.</b> ${ev.lesson}</div></div></div>
+  <div class="dock">${nextBtn}</div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('#fill');if(f)f.style.width=pct(s)+'%'}));
 }
 
 function vReport(){
+  const evs=EVENTS.filter(e=>S.done.includes(e.n));
+  const lvl=e=>level(e,score(e,S.snap[e.n]||S.alloc));
+  const pts=evs.reduce((t,e)=>t+POINTS[lvl(e)],0),mx=evs.length*2;
   const g={T:0,R:0,S:0};CARDS.forEach(c=>g[c.g]+=S.alloc[c.id]);
-  let title='The Balancer',line='You spread your bets. Steady, but no single crisis was your crisis.';
-  if(g.T>=6){title='The Futurist';line='You bet on technology and flexibility. Fast, connected, and exposed where the wires are.'}
-  else if(g.R>=6){title='The Fortress Keeper';line='You bet on protection. Hard to hurt, but did you leave the climate and the audit unguarded?'}
-  else if(g.S>=6){title='The Green Pioneer';line='You bet on sustainability. Strong against slow pressure, thin against a sudden attack.'}
-  const evs=EVENTS.map(ev=>{if(!S.seen.includes(ev.n))return `<div><b>0${ev.ch}</b><span>–</span></div>`;const lv=level(ev,score(ev,S.alloc));
-    return `<div><b>${ev.head.split(' ').slice(0,2).join(' ')}</b><span class="v-${lv}">${LV[lv]}</span></div>`}).join('');
-  const seenEv=EVENTS.filter(e=>S.seen.includes(e.n));const made=seenEv.filter(e=>S.pred[e.n]);
-  const okc=made.filter(e=>topCards(e).some(c=>c.id===S.pred[e.n])).length;
-  const stats=`<p class="outcome">${made.length?`Your calls: ${okc} of ${made.length} right.`:''}${S.q&&seenEv.length?` Quiz: ${S.q===bestCard(seenEv)?'right':'missed'}.`:''}</p>`;
-  const alloc=CARDS.map(c=>`<div class="bar pos"><span>${c.name}</span><div><i style="width:${S.alloc[c.id]/CAP*100}%"></i></div><em>${S.alloc[c.id]}</em></div>`).join('');
-  app.innerHTML=`<div class="wrap fade"><div class="panel badge"><span class="tag">Your Resilience Report</span><div class="script">${title}</div>
-  <p class="outcome">${line}</p>${stats}<div class="ev3">${evs}</div><div class="bars" style="text-align:left">${alloc}</div></div>
-  <div class="panel" style="text-align:center"><div class="bebas" style="font-size:28px;color:var(--wine)">One last thing</div><p class="outcome">If you could take one coin back, where would it go next, and why?</p></div></div>
-  <div class="dock"><button class="btn" data-go="dial">Back to the dial</button></div>`;
-}
-
-function vQuiz(){
-  const evs=EVENTS.filter(e=>S.seen.includes(e.n));const best=bestCard(evs),t=totals(evs),a=S.q;
-  const chips=CARDS.map(c=>{let cl='';if(a){if(c.id===best)cl='ok';else if(c.id===a)cl='no'}return `<button class="chip ${cl}" data-q="${c.id}" ${a?'disabled':''}>${c.name}</button>`}).join('');
-  const mx=Math.max(...Object.values(t).map(Math.abs))||1;
-  const bars=CARDS.slice().sort((x,y)=>t[y.id]-t[x.id]).map(c=>{const v=t[c.id];return `<div class="bar ${v>0?'pos':v<0?'neg':'zero'}"><span>${c.name}</span><div><i style="width:${Math.abs(v)/mx*100}%"></i></div><em>${v>0?'+':''}${v}</em></div>`}).join('');
-  const res=a?`<div class="pred ${a===best?'ok':'no'}">${a===best?'Right.':'Not quite.'} Most points overall: ${cardName(best)}.</div><div class="bars" style="margin-top:12px">${bars}</div><div class="lesson"><b>Takeaway.</b> Specialised cards win one crisis and lose another. Business continuity is worth something whichever crisis arrives.</div>`:'';
-  app.innerHTML=`<div class="wrap fade"><div class="panel"><span class="tag">Channel 02 · Quiz show</span>
-  <div class="head" style="font-size:clamp(34px,10vw,50px)">Which card earned the most points across all the crises?</div>
-  <div class="chips">${chips}</div>${res}</div></div>
-  <div class="dock"><button class="btn" data-go="${a?'report':'dial'}">${a?'My report':'Back to the dial'}</button></div>`;
+  let style='Balanced',line='You spread your coins. Steady, but no event was fully covered.';
+  if(g.T>=6){style='Technology first';line='You put most coins on trends. Fast and connected, but also more open to risk.'}
+  else if(g.R>=6){style='Safety first';line='You put most coins on risk. Hard to hurt, but did you cover heat and changing use?'}
+  else if(g.S>=6){style='Sustainability first';line='You put most coins on sustainability. Strong against slow pressure, thinner against a sudden attack.'}
+  const tot={};CARDS.forEach(c=>tot[c.id]=evs.reduce((t,e)=>t+e.w[c.id],0));
+  const best=Object.entries(tot).sort((a,b)=>b[1]-a[1])[0];
+  const rows=EVENTS.map(e=>{if(!S.done.includes(e.n))return `<div><b>${e.head}</b><span>–</span></div>`;const l=lvl(e);
+    return `<div><b>${e.head}</b><span class="v-${l}">${LV[l]}</span></div>`}).join('');
+  app.innerHTML=`<div class="wrap fade"><div class="panel badge"><span class="tag">Your score</span><div class="script" style="font-size:96px">${pts}<span style="font-size:48px"> / ${mx}</span></div>
+  <p class="pts">Stable = 2 points · Damaged = 1 · Closed = 0</p>
+  <div class="ev3">${rows}</div>
+  <p class="outcome"><b>${style}.</b> ${line}</p>
+  <p class="pts" style="margin-top:8px">Coins left in reserve: ${S.budget-used()}</p>
+  ${evs.length?`<div class="lesson"><b>Remember.</b> Over these events, <b>${cardName(best[0])}</b> earned the most points (+${best[1]}).</div>`:''}</div>
+  <div class="panel" style="text-align:center"><div class="bebas" style="font-size:28px;color:var(--wine)">Last question</div><p class="outcome">Next year your budget is cut by 2 coins. Which measure do you drop, and why?</p></div></div>
+  <div class="dock"><button class="btn ghost" data-go="dial">Back</button></div>`;
 }
 
 function render(){
   const y=scrollY;
-  ({intro:vIntro,alloc:vAlloc,dial:()=>vDial(S.msg),bulletin:()=>vBulletin(EVENTS[S.ev]),result:()=>vResult(EVENTS[S.ev]),report:vReport,quiz:vQuiz}[S.screen]||vIntro)();
-  window.scrollTo(0,(S.screen==='alloc'||S.screen==='bulletin')?y:0);
+  ({intro:vIntro,alloc:vAlloc,act:vAlloc,dial:()=>vDial(S.msg),event:()=>vEvent(EVENTS[S.ev]),result:()=>vResult(EVENTS[S.ev]),report:vReport}[S.screen]||vIntro)();
+  window.scrollTo(0,(S.screen==='alloc'||S.screen==='act')?y:0);
 }
 function goto(sc){S.screen=sc;S.msg='';save();render()}
 
 function studentClick(e){
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.c){const id=b.dataset.c,d=+b.dataset.d;const n=S.alloc[id]+d;
-    if(n<0||n>CAP||(d>0&&used()>=TOTAL))return;S.alloc[id]=n;save();render();return}
+    if(n<0||n>CAP||(d>0&&used()>=S.budget))return;S.alloc[id]=n;save();render();return}
   if(b.dataset.ch){S.ch=((S.ch-1+ +b.dataset.ch+9)%9)+1;save();const el=$('.chbox .bebas');if(el)el.textContent='0'+S.ch;$('#msg').textContent='';return}
-  if(b.dataset.p){S.pred[S.ev+1]=b.dataset.p;save();render();return}
-  if(b.dataset.q){if(!S.q){S.q=b.dataset.q;save();render()}return}
   const go=b.dataset.go;if(!go)return;
-  if(go==='lock'){if(used()===TOTAL){S.locked=true;goto('dial')}return}
+  if(go==='lock'){if(S.screen==='act'){const n=S.ev+1;S.snap[n]={...S.alloc};if(!S.done.includes(n))S.done.push(n);goto('result');return}
+    S.locked=true;goto('dial');return}
+  if(go==='respond'){S.floor={...S.alloc};goto('act');return}
   if(go==='tune'){
-    if(S.ch===QCH){if(!S.seen.length){staticBurst(700,()=>{S.msg='Nothing on air yet. Wait for the first crisis.';save();render()});return}staticBurst(900,()=>goto('quiz'));return}
     const ev=EVENTS.find(x=>x.ch===S.ch);
-    if(!ev){staticBurst(700,()=>{S.msg='No signal on this channel. Check the number the Desk gave you.';save();render()});return}
-    staticBurst(900,()=>{S.ev=ev.n-1;if(!S.seen.includes(ev.n))S.seen.push(ev.n);goto(S.seen.length&&S.revealed&&S.revealed[ev.n]?'result':'bulletin')});return}
-  if(go==='result'){S.revealed=S.revealed||{};S.revealed[S.ev+1]=true;goto('result');return}
+    if(!ev){staticBurst(700,()=>{S.msg='No event on this channel. Check the number on the screen.';save();render()});return}
+    staticBurst(900,()=>{S.ev=ev.n-1;goto(S.done.includes(ev.n)?'result':'event')});return}
+  if(go==='result'){const n=S.ev+1;if(!S.snap[n])S.snap[n]={...S.alloc};if(!S.done.includes(n))S.done.push(n);goto('result');return}
   goto(go);
 }
 
@@ -358,89 +365,86 @@ function studentClick(e){
 const T=(m,s)=>m*60+s;
 function buildSteps(){
   const st=[
-   {k:'intro',at:T(0,0),label:'Open',show:'The QR code and the web address.',say:'“You are the facility team of our own school. Open the link: ten coins, six cards, maximum four on one card.”'},
-   {k:'alloc',at:T(0,45),label:'Allocate',show:'The rules: 10 coins, 6 cards, max 4 per card.',say:'Quiet thinking, about two minutes. Walk around. “Lock your fund when you are done.”'},
-   {k:'pair',at:T(3,0),label:'Pair talk',show:'A 30-second countdown and the prompt.',say:'“Turn to your neighbour. Where is your biggest stack, and why?” Let them talk, then move on.'}];
-  const times=[[T(3,30),T(3,45),T(4,35)],[T(5,20),T(5,35),T(6,25)],[T(7,10),T(7,10),T(7,10)]];
-  EVENTS.forEach((ev,i)=>{const o=i===2,t=times[i];
-    st.push({k:'tune',ev:i,opt:o,at:t[0],label:`Channel 0${ev.ch}`,show:`Big channel number 0${ev.ch}.`,say:`“Everybody, turn the dial to channel ${ev.ch}.” Wait for the static.`});
-    st.push({k:'news',ev:i,opt:o,at:t[1],label:ev.head,show:'The bulletin: headline and text.',say:'Read it aloud, slowly. “Pick the card you think matters most, then check your building.”'});
-    st.push({k:'hands',ev:i,opt:o,at:t[2],label:'Hands up',show:'Three counters (Stable, Damaged, Closed) and the question. Press L for the top card and the takeaway.',say:`Count hands and tap +. Ask: ${ev.ask} Then press L.`});});
-  st.push({k:'tuneq',at:T(7,10),label:'Channel 02',show:'Big channel number 02.',say:'“Last channel: turn to 02, the quiz show.”'});
-  st.push({k:'quiz',at:T(7,25),label:'Quiz show',show:'The question and the six answers. Press L to reveal the answer and the totals.',say:'Answers come in on the phones (about 20 seconds). Ask who got it right, then press L.'});
-  st.push({k:'wrap',at:T(7,50),label:'Debrief',show:'Four takeaways.',say:'Three or four takeaways, 20 seconds each. Link to Kraljic, Six Capitals, CSRD from the module.'});
-  st.push({k:'exit',at:T(9,20),label:'Exit question',show:'The final question.',say:'Leave it on screen while you thank them. Done at 10:00.'});
+   {k:'intro',at:T(0,0),label:'Intro',show:'The game in three steps and the QR code.',say:'“You are the facility managers of our school building. Open the link on your phone. You have 10 coins to spend on six measures. Then three events hit the building.”'},
+   {k:'plan',at:T(0,45),label:'Plan',show:'The six measures, grouped by topic, and the rules.',say:'Let them decide: how many coins to spend now, how many to keep. About 1.5 minutes. Walk around. “Maximum 4 per measure. Press Lock when you are done.”'}];
+  const tm={1:[T(2,45),T(2,55),T(3,20),T(3,45)],2:[T(4,20),T(4,30),T(4,55),T(5,15)],3:[T(5,45),T(5,55),T(6,20),T(6,40)]};
+  EVENTS.forEach(ev=>{const t=tm[ev.n];
+    st.push({k:'tune',ev:ev.n-1,at:t[0],label:`Channel 0${ev.ch}`,show:`The channel number 0${ev.ch}.`,say:`“Everybody, go to channel ${ev.ch} and press Go.”`});
+    st.push({k:'news',ev:ev.n-1,at:t[1],label:`Event ${ev.n}: ${ev.head}`,show:'The event text.',say:'Read it aloud. Then: “Press See what happens.”'});
+    st.push({k:'resp',ev:ev.n-1,at:t[2],label:'Use your reserve',show:'The reserve instruction.',say:'“Now fight this problem with your reserve, or keep it for the next one. Then press See what happens.”'});
+    st.push({k:'hands',ev:ev.n-1,at:t[3],label:'Show of hands',show:'Three counters (Stable, Damaged, Closed) and the question. Press L for the explanation.',say:`Ask the question on screen. Tap + for each hand. Then press L.`});});
+  st.push({k:'wrap',at:T(7,15),label:'Takeaways',show:'Three takeaways.',say:'About 20 seconds each. Link to the module: trends, risk, sustainability.'});
+  st.push({k:'exit',at:T(8,45),label:'Last question',show:'The last question.',say:'Leave it on screen. Thank them. Done at about 9:15.'});
   return st;
 }
 const STEPS=buildSteps();
 function host(){
   document.body.classList.add('host');
-  let i=0,run=false,t0=0,acc=0,tally=[0,1,2].map(()=>({s:0,d:0,c:0})),showLesson=false,stepT0=Date.now(),bonus=false;
+  let i=0,run=false,t0=0,acc=0,tally=[0,1,2].map(()=>({s:0,d:0,c:0})),showLesson=false;
   const url=(location.origin&&location.origin!=='null'?location.origin:'')+location.pathname;
   const el=()=>acc+(run?(Date.now()-t0)/1000:0);
   function qr(){try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){return ''}}
+  const z='position:relative;z-index:2';
   function screen(){
     const s=STEPS[i],ev=EVENTS[s.ev];
-    if(s.k==='intro')return `<h1 style="position:relative;z-index:2">Resilience Fund</h1><p style="position:relative;z-index:2">10 coins · 6 cards · max 4 per card · Hotel Management School</p>
-      <div class="hrow" style="margin-top:2vh;position:relative;z-index:2"><div class="qr">${qr()}</div><div><div class="tag">Open on your phone</div><div class="url">${url.replace(/^https?:\/\//,'')}</div></div></div>`;
-    if(s.k==='alloc')return `<div style="position:relative;z-index:2"><span class="tag">Phones out</span><h1 style="margin-top:2vh">Build your fund</h1><p>Ten coins. Six cards. Four per card at most.<br>Lock your fund when you are done.</p></div>`;
-    if(s.k==='pair'){const c=Math.max(0,30-((Date.now()-stepT0)/1000|0));return `<div style="position:relative;z-index:2"><span class="tag">Pair talk</span><p style="margin:1.5vh 0 2vh">Turn to your neighbour.<br>Where is your biggest stack, and why?</p><div class="bigch" id="pc">${c}</div></div>`}
-    if(s.k==='tune')return `<div style="position:relative;z-index:2"><span class="tag">Turn the dial</span><p style="margin:1.5vh 0 2vh">Everybody, switch to channel</p><div class="bigch">0${ev.ch}</div></div>`;
-    if(s.k==='tuneq')return `<div style="position:relative;z-index:2"><span class="tag">Last channel</span><p style="margin:1.5vh 0 2vh">Switch to the quiz show</p><div class="bigch">0${QCH}</div></div>`;
-    if(s.k==='news')return `<div style="position:relative;z-index:2"><div class="tag" style="background:#d94a3d;color:#fff">● Breaking · ${ev.tag}</div><h1 style="margin-top:2vh">${ev.head}</h1><p>${ev.body}</p><p style="font-size:2.6vh;opacity:.7">Pick the card you think matters most, then check your building.</p></div>`;
+    if(s.k==='intro')return `<div style="${z}"><h1>Will our building survive?</h1>
+      <div class="hrow" style="margin-top:2.4vh;align-items:center">
+       <ol class="ol" style="margin:0;max-width:640px"><li>You are the <b>facility manager</b> of this building. You have <b>10 coins</b>.</li><li>Spend some now to <b>prevent problems</b>. Keep the rest as a <b>reserve</b>.</li><li><b>Three problems</b> hit the building. Use your reserve to fight them.</li></ol>
+       <div><div class="qr">${qr()}</div><div class="url">${url.replace(/^https?:\/\//,'')}</div></div></div></div>`;
+    if(s.k==='plan')return `<div style="${z};width:100%"><span class="tag">Step 1 · Prevent</span><h1 style="margin-top:1.6vh;font-size:min(10vh,6.6vw)">Spend some. Keep some.</h1>
+      <p style="margin-top:1vh">Spend some coins now to prevent problems. Keep the rest as a reserve. Maximum 4 per measure.</p>
+      <div class="cols3">${['T','R','S'].map(g=>`<div class="cb"><b>${GROUPS[g]}</b>${CARDS.filter(c=>c.g===g).map(c=>`<div>${c.name}<small>${c.sub}</small></div>`).join('')}</div>`).join('')}</div></div>`;
+    if(s.k==='tune')return `<div style="${z}"><span class="tag">Event ${ev.n}</span><p style="margin:1.5vh 0 2vh">Go to channel</p><div class="bigch">0${ev.ch}</div></div>`;
+    if(s.k==='news')return `<div style="${z}"><div class="tag" style="background:#d94a3d;color:#fff">● Event ${ev.n} · ${ev.topic}</div><h1 style="margin-top:2vh">${ev.head}</h1><p>${ev.body}</p></div>`;
     if(s.k==='hands'){const t=tally[s.ev];
       const box=(c,k,l)=>`<div class="tl ${c}"><b>${l}</b><div class="num">${t[k]}</div><div class="ctl"><button data-t="${k}" data-d="-1">−</button><button data-t="${k}" data-d="1">+</button></div></div>`;
-      return `<div style="position:relative;z-index:2;width:100%"><span class="tag">${ev.head}</span><p style="margin-top:1.4vh">${ev.ask}</p>
+      return `<div style="${z};width:100%"><span class="tag">${ev.head}</span><p style="margin-top:1.4vh">${ev.ask}</p>
       <div class="tallyrow">${box('s','s','Stable')}${box('d','d','Damaged')}${box('c','c','Closed')}</div>
-      ${showLesson?`<div class="lessonH"><b>Top card:</b> ${topCards(ev).map(c=>c.name).join(' and ')}. <b>Takeaway.</b> ${ev.lesson}</div>`:`<p style="font-size:2.2vh;opacity:.6">press L to reveal the top card and the takeaway</p>`}</div>`}
-    if(s.k==='quiz'){const evs=EVENTS.slice(0,bonus?3:2),t=totals(evs),best=bestCard(evs);
-      const sorted=CARDS.slice().sort((x,y)=>t[y.id]-t[x.id]).map(c=>`${c.name} ${t[c.id]>0?'+':''}${t[c.id]}`).join(' · ');
-      return `<div style="position:relative;z-index:2;width:100%"><span class="tag">Channel 02 · Quiz show</span><h1 style="margin-top:1.5vh;font-size:min(8.5vh,5.4vw)">Which card earned the most points across all the crises?</h1>
-      <ol class="ol" style="columns:2;list-style:upper-alpha">${CARDS.map(c=>`<li>${c.name}</li>`).join('')}</ol>
-      ${showLesson?`<div class="lessonH"><b>Answer: ${cardName(best)}.</b> ${sorted}</div>`:`<p style="font-size:2.2vh;opacity:.6">answer on your phone · press L to reveal</p>`}</div>`}
-    if(s.k==='wrap')return `<div style="position:relative;z-index:2"><span class="tag">Takeaways</span><h1 style="margin-top:1.5vh;font-size:min(9vh,6vw)">What the building taught us</h1>
-      <ol class="ol"><li><b>A trend is double-edged.</b> Smart systems saved energy and opened a door to attackers.</li>
-      <li><b>Sustainability is resilience.</b> Retrofit and reporting protected the building from heat and audits.</li>
-      <li><b>Spread the risk, but not evenly.</b> One card was useful in every crisis: business continuity.</li>
-      <li><b>Safeguard the bottleneck.</b> Know your Kraljic quadrant before the contractor folds.</li></ol></div>`;
-    if(s.k==='exit')return `<div style="position:relative;z-index:2"><span class="tag">One last question</span><h1 style="margin-top:2vh;font-size:min(10vh,6.4vw)">Take one coin back.<br>Where does it go next, and why?</h1><p>Your report is on your phone. Thank you.</p></div>`;
+      ${showLesson?`<div class="lessonH"><b>Remember.</b> ${ev.lesson}</div>`:`<p style="font-size:2.2vh;opacity:.6">press L for the explanation</p>`}</div>`}
+    if(s.k==='resp')return `<div style="${z};width:100%"><span class="tag">${ev.head}</span><h1 style="margin-top:1.6vh;font-size:min(10vh,6.6vw)">Use your reserve</h1>
+      <p style="margin-top:1vh">Fight this problem with the coins you kept. Or keep them for the next problem.</p>
+      <div class="pd"><div><b>1 Prevent</b><span>You spent coins before.</span></div><div class="on"><b>2 Respond</b><span>Use the reserve now.</span></div><div><b>3 Result</b><span>See what happens.</span></div></div></div>`;
+    if(s.k==='wrap')return `<div style="${z}"><span class="tag">Takeaways</span><h1 style="margin-top:1.5vh;font-size:min(9vh,6vw)">What the building showed us</h1>
+      <ol class="ol"><li><b>Every topic brings a risk.</b> Smart technology saves energy, but it can also be hacked.</li>
+      <li><b>One measure helped in every event:</b> business continuity, a plan for when things stop working.</li>
+      <li><b>Prevention or reserve?</b> Coins spent early protect you. Coins kept let you react to what you did not expect. You need both.</li></ol></div>`;
+    if(s.k==='exit')return `<div style="${z}"><span class="tag">Last question</span><h1 style="margin-top:2vh;font-size:min(9vh,5.8vw)">Next year your budget is cut by 2 coins.<br>Which measure do you drop, and why?</h1><p>Your score is on your phone. Thank you.</p></div>`;
   }
   function draw(){
-    const s=STEPS[i],e=el(),next=STEPS[i+1];if(s.opt)bonus=true;
+    const s=STEPS[i],e=el(),next=STEPS[i+1];
     const marks=[1,2,3,4,5,6,7,8,9].map(m=>`<i class="m" style="left:${m*10}%"></i>`).join('');
-    app.innerHTML=`<div class="h"><div class="hbar"><div class="script">Channel 6</div><div class="hprog">${marks}<div class="f" style="width:${Math.min(100,e/600*100)}%"></div></div><div class="clock ${e>s.at+210&&!s.opt?'over':''}" id="clk">${fmt(e)}</div></div>
+    app.innerHTML=`<div class="h"><div class="hbar"><div class="script">Channel 6</div><div class="hprog">${marks}<div class="f" style="width:${Math.min(100,e/6)}%"></div></div><div class="clock ${e>s.at+120?'over':''}" id="clk">${fmt(e)}</div></div>
     <div class="hmain"><div class="hscreen">${screen()}</div></div>
     <div class="hnav"><button class="btn ghost" data-n="-1">Back</button>
-    <div class="info">${i+1}/${STEPS.length} · ${s.label}${s.opt?' (bonus: skip if behind)':''} · target ${fmt(s.at)}${next?' · next '+fmt(next.at):''}</div>
-    ${s.opt?'<button class="btn ghost skip" data-n="skip">Skip bonus</button>':''}
+    <div class="info">${i+1}/${STEPS.length} · ${s.label} · target ${fmt(s.at)}${next?' · next '+fmt(next.at):''}</div>
     <button class="btn ghost" data-n="run">${run?'Pause':'Start'} timer</button><button class="btn" data-n="1">Next</button></div></div>`;
   }
-  function tick(){const pc=$('#pc');if(pc&&STEPS[i].k==='pair')pc.textContent=Math.max(0,30-((Date.now()-stepT0)/1000|0));const c=$('#clk');if(c)c.textContent=fmt(el());const f=$('.hprog .f');if(f)f.style.width=Math.min(100,el()/6)+'%'}
-  function go(d){i=Math.max(0,Math.min(STEPS.length-1,i+d));showLesson=false;stepT0=Date.now();draw()}
+  function tick(){const c=$('#clk');if(c)c.textContent=fmt(el());const f=$('.hprog .f');if(f)f.style.width=Math.min(100,el()/6)+'%'}
+  function go(d){i=Math.max(0,Math.min(STEPS.length-1,i+d));showLesson=false;draw()}
   app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.t){const t=tally[STEPS[i].ev];t[b.dataset.t]=Math.max(0,t[b.dataset.t]+ +b.dataset.d);draw();return}
     const n=b.dataset.n;if(!n)return;
     if(n==='run'){if(run){acc+=(Date.now()-t0)/1000;run=false}else{t0=Date.now();run=true}draw();return}
-    if(n==='skip'){while(STEPS[i].opt&&i<STEPS.length-1)i++;showLesson=false;stepT0=Date.now();draw();return}
     go(+n)});
   addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='l'||e.key==='L'){showLesson=!showLesson;draw()}
     else if(e.key===' '){e.preventDefault();if(run){acc+=(Date.now()-t0)/1000;run=false}else{t0=Date.now();run=true}draw()}});
   setInterval(tick,500);draw();
 }
 
-/* ============ PRESENTER NOTES (open on phone: add #notes) ============ */
+/* ============ PRESENTER NOTES (open on your phone: add #notes) ============ */
 function notes(){
   document.body.style.overflow='auto';
-  app.innerHTML=`<div class="notes"><h1>Presenter notes</h1><p class="kicker" style="text-align:left">Projector: add #host to the link · Phone: add #notes</p>
-  ${STEPS.map(s=>`<div class="st"><div class="t">${fmt(s.at)} · ${s.label}${s.opt?' (bonus)':''}</div><p>${s.say}</p><p style="opacity:.7"><b>On screen:</b> ${s.show}</p></div>`).join('')}
-  <div class="st"><div class="t">Channels</div><p>03 heat dome · 08 cyber attack · 05 bonus (contractor, CSRD) · 02 quiz show. Students turn the dial to the number on the projector.</p></div>
-  <div class="st"><div class="t">Keep to yourself</div><p>A portfolio that is stable in all three: Business continuity 4, Energy retrofit 3, Circular and ESG 2, Security 1. Continuity shows up in every crisis. Smart building has a negative weight in the cyber event.</p></div>
-  <div class="st"><div class="t">If time runs out</div><p>Skip the bonus channel 05. Cut the debrief to two takeaways. Never cut the exit question.</p></div>
-  <div class="st"><div class="t">If the Wi-Fi fails</div><p>Students can still play offline once the page has loaded. Nothing is sent anywhere.</p></div></div>`;
+  app.innerHTML=`<div class="notes"><h1>Presenter notes</h1><p class="kicker" style="text-align:left">Projector: add #host to the link · Your phone: add #notes · Reset a phone: add #reset</p>
+  ${STEPS.map(s=>`<div class="st"><div class="t">${fmt(s.at)} · ${s.label}</div><p>${s.say}</p><p style="opacity:.7"><b>On screen:</b> ${s.show}</p></div>`).join('')}
+  <div class="st"><div class="t">Channels</div><p>03 heat wave · 08 cyber attack · 05 hybrid study. Students set the number shown on the projector and press Go.</p></div>
+  <div class="st"><div class="t">Scoring</div><p>Each event: Stable = 2 points, Damaged = 1, Closed = 0. Maximum 6 points.</p></div>
+  <div class="st"><div class="t">Keep to yourself</div><p>A budget that is stable in all three events: Business continuity 4, Flexible space 2, Energy renovation 2, Security 1, Smart building 1. Best way to play: put 4 on Business continuity first, keep the rest as reserve, then respond. Business continuity earns points in every event. Smart building has a negative value in the cyber attack.</p></div>
+  <div class="st"><div class="t">If you are behind</div><p>Cut the takeaways to two. Do not skip the last question.</p></div>
+  <div class="st"><div class="t">If the Wi-Fi fails</div><p>Once the page has loaded, the game works without internet. Nothing is sent anywhere.</p></div></div>`;
 }
 
 /* ============ ROUTE ============ */
-if(location.hash.toLowerCase()==='#reset'){try{localStorage.removeItem('rf6')}catch(e){}location.replace(location.pathname)}
+if(location.hash.toLowerCase()==='#reset'){try{localStorage.removeItem(KEY)}catch(e){}location.replace(location.pathname)}
 const hash=location.hash.toLowerCase();
 if(hash==='#host')host();
 else if(hash==='#notes')notes();
