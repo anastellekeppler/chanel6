@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Channel 6 · Resilience Fund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--wine:#4a1a28;--wine2:#6b2a3c;--deep:#2a0d17;--pink:#f4b6dc;--pink2:#b46a95;--cream:#f3ead2;--ink:#3b1522;--tan:#e6b873;--teal:#79cdb5;--amber:#f0b13e;--red:#d94a3d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Barlow',system-ui,sans-serif;color:var(--cream);background:radial-gradient(120% 80% at 50% 0%,#7a2f45 0%,#5a2132 45%,#3a1220 100%) fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px calc(110px + env(safe-area-inset-bottom))}
+.script{font-family:'Yellowtail',cursive;color:var(--pink);line-height:.85;font-weight:400}
+.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em}
+.kicker{font:600 12px 'Barlow';letter-spacing:.22em;text-transform:uppercase;color:var(--tan);text-align:center}
+
+/* ---------- TV ---------- */
+.hero{text-align:center;padding-top:6px}
+.hero .script{font-size:clamp(60px,19.5vw,112px);position:relative;z-index:3;margin:0 0 -.26em;transform:rotate(-4deg);text-shadow:0 6px 0 rgba(30,5,15,.25)}
+.tv{position:relative;margin:96px auto 0;z-index:1}
+.ant{position:absolute;bottom:calc(100% - 4px);left:50%;width:3px;height:130px;margin-left:-1px;background:linear-gradient(#f6e2a8,#b98a3b);transform-origin:50% 100%;border-radius:2px}
+.a1{transform:rotate(-27deg)}.a2{transform:rotate(25deg)}
+.tvbody{display:grid;grid-template-columns:1fr 25%;gap:12px;padding:16px;border-radius:32px;background:linear-gradient(165deg,#f2cd90,#cf9444 55%,#a8692a);box-shadow:0 34px 50px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(80,30,0,.35)}
+.bezel{background:#3b1220;border-radius:26px;padding:9px;box-shadow:inset 0 0 0 3px var(--tan),inset 0 8px 16px #000}
+.crt{position:relative;overflow:hidden;background:var(--cream);color:var(--wine);border-radius:22px/26px;min-height:250px;display:grid;place-items:center;padding:16px;text-align:center;box-shadow:inset 0 0 46px rgba(120,50,30,.5)}
+.crt::after,.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(60,20,20,.07) 0 1px,transparent 1px 3px)}
+.crt h2{font:400 clamp(36px,10.5vw,56px)/.92 'Bebas Neue';letter-spacing:.03em;margin:0;text-shadow:3px 3px 0 var(--pink)}
+.crt small{display:block;margin-top:12px;font:600 11px 'Barlow';letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.side{background:var(--wine);border-radius:22px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 6px;box-shadow:inset 0 3px 8px #000}
+.knob{width:clamp(44px,12vw,62px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 30% 28%,#fff 0 3%,#a8dcff 4% 11%,transparent 12%),radial-gradient(circle,#f8dfae,#c18a40 52%,#6d4017 74%,#241008 77%);box-shadow:0 0 0 4px var(--tan),0 0 20px rgba(120,200,255,.45)}
+.knob::after{content:"";position:absolute;left:50%;top:14%;width:3px;height:30%;margin-left:-1.5px;background:var(--wine);border-radius:2px;transform:rotate(var(--r,20deg));transform-origin:50% 120%}
+.grille{width:74%;height:54px;margin-top:auto;background:repeating-linear-gradient(var(--deep) 0 3px,transparent 3px 8px)}
+.dials{display:flex;gap:8px}.dials i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8dfae,#9a6224)}
+.feet{display:flex;justify-content:space-between;padding:0 13%}.feet i{display:block;width:54px;height:16px;background:var(--deep);border-radius:0 0 10px 10px}
+.sign{font-family:'Yellowtail';font-size:30px;line-height:.9;color:transparent;-webkit-text-stroke:1.2px #fff;text-align:right;margin:-22px 6px 0 0;transform:rotate(-6deg);position:relative;z-index:3}
+
+/* ---------- panels, buttons ---------- */
+.panel{position:relative;overflow:hidden;background:var(--cream);color:var(--ink);border-radius:26px;padding:18px 16px;box-shadow:0 0 0 5px var(--tan),0 0 0 9px #3b1220,0 24px 40px rgba(0,0,0,.4);margin-top:16px}
+.btn{display:block;width:100%;background:var(--pink);color:var(--wine);border:0;border-radius:999px;padding:15px 24px;font:400 24px 'Bebas Neue';letter-spacing:.09em;box-shadow:0 5px 0 var(--pink2),0 14px 20px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pink2)}
+.btn[disabled]{opacity:.45;box-shadow:0 5px 0 var(--pink2)}
+.btn.ghost{background:transparent;color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(42,13,23,.92) 35%)}
+.dock>*{max-width:528px;margin-left:auto;margin-right:auto}
+
+/* ---------- allocation ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top .script{font-size:44px;transform:rotate(-3deg)}
+.coins{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:190px}
+.coin{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b43a 55%,#a8761c);box-shadow:0 1px 0 #5a3a08}
+.coin.off{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(244,182,220,.4)}
+.lead{margin:10px 0 0;font-size:15px;line-height:1.35;color:#ead6c8}
+.grp{font:400 22px 'Bebas Neue';letter-spacing:.12em;margin:14px 0 4px;display:flex;align-items:center;gap:8px;color:var(--wine)}
+.grp::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--wine2) 0 6px,transparent 6px 10px);opacity:.5}
+.grp b{background:var(--wine);color:var(--pink);border-radius:6px;padding:0 8px;font-weight:400}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(74,26,40,.25)}
+.row:last-child{border:0}
+.rt b{display:block;font-size:17px;line-height:1.15;font-weight:700}
+.rt small{display:block;font-size:13px;opacity:.7;line-height:1.25;margin-top:2px}
+.step{display:flex;align-items:center;gap:8px;flex:none}
+.step button{width:40px;height:40px;border-radius:50%;border:0;background:var(--wine);color:var(--pink);font:400 26px/1 'Bebas Neue';box-shadow:0 3px 0 var(--deep)}
+.step button:active{transform:translateY(2px)}
+.step button[disabled]{opacity:.25}
+.step .n{width:24px;text-align:center;font:400 30px 'Bebas Neue'}
+.pips{display:flex;gap:3px;justify-content:flex-end;margin-top:4px}
+.pips i{width:9px;height:9px;border-radius:50%;background:rgba(74,26,40,.18)}.pips i.on{background:#d9951f}
+
+/* ---------- dial ---------- */
+.chbox{background:var(--deep);color:var(--pink);border-radius:18px;padding:12px 18px;text-align:center;box-shadow:inset 0 0 0 3px #5a2a3a,inset 0 6px 14px #000}
+.chbox .bebas{font-size:92px;line-height:1;text-shadow:0 0 18px rgba(244,182,220,.55)}
+.chbox small{display:block;letter-spacing:.3em;font-size:11px;text-transform:uppercase;opacity:.7}
+.dialrow{display:flex;align-items:center;justify-content:center;gap:22px;margin:18px 0 6px}
+.dialrow button{border:0;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 3%,#a8dcff 4% 10%,transparent 11%),radial-gradient(circle,#f8dfae,#c18a40 52%,#6d4017 74%,#241008 77%);box-shadow:0 0 0 4px var(--tan),0 6px 0 4px #7a4a18;font:400 36px 'Bebas Neue';color:var(--wine)}
+.dialrow button:active{transform:translateY(3px)}
+.msg{min-height:22px;text-align:center;font-weight:600;color:var(--wine2);margin:8px 0 0}
+
+/* ---------- bulletin / result ---------- */
+.breaking{display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;margin:-18px -16px 14px;padding:9px 16px;font:400 22px 'Bebas Neue';letter-spacing:.14em}
+.breaking i{width:11px;height:11px;border-radius:50%;background:#fff;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.15}}
+.tag{display:inline-block;font:600 11px 'Barlow';letter-spacing:.18em;text-transform:uppercase;background:var(--wine);color:var(--pink);padding:4px 9px;border-radius:5px}
+.head{font:400 clamp(44px,13vw,64px)/.92 'Bebas Neue';margin:10px 0 8px;text-shadow:3px 3px 0 var(--pink)}
+.body{font-size:18px;line-height:1.4;font-weight:500;margin:0}
+.verdict{font:400 clamp(60px,19vw,92px)/.9 'Bebas Neue';text-align:center;margin:6px 0 2px}
+.v-stable{color:#1f8a6c}.v-damaged{color:#c47a07}.v-closed{color:var(--red)}
+.meter{position:relative;height:26px;border-radius:13px;background:rgba(74,26,40,.14);margin:16px 0 26px;box-shadow:inset 0 2px 4px rgba(0,0,0,.2)}
+.meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:13px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.meter .tick{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--wine)}
+.meter .tick span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font:600 10px 'Barlow';letter-spacing:.1em;text-transform:uppercase;margin-top:3px;white-space:nowrap}
+.bars{margin:6px 0 0}
+.bar{display:grid;grid-template-columns:128px 1fr 34px;gap:8px;align-items:center;font-size:13px;font-weight:600;margin:5px 0}
+.bar>div{height:12px;background:rgba(74,26,40,.12);border-radius:6px;position:relative;overflow:hidden}
+.bar>div i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.bar em{font-style:normal;text-align:right;font-family:'Bebas Neue';font-size:20px}
+.pos i{background:#2aa07f}.neg i{background:var(--red)}.zero i{background:#aaa}
+.outcome{font-size:17px;line-height:1.35;margin:12px 0 0;font-weight:500}
+.lesson{margin-top:14px;padding:12px 14px;background:var(--wine);color:var(--cream);border-radius:14px;font-size:15px;line-height:1.35}
+.lesson b{color:var(--pink)}
+canvas.static{position:fixed;inset:0;width:100%;height:100%;z-index:55;image-rendering:pixelated;opacity:.95}
+.badge{text-align:center}
+.badge .script{font-size:64px;color:var(--wine);text-shadow:3px 3px 0 var(--pink)}
+.ev3{display:flex;gap:8px;margin:14px 0}
+.ev3>div{flex:1;border-radius:14px;padding:10px 6px;text-align:center;background:rgba(74,26,40,.08)}
+.ev3 b{display:block;font:400 20px 'Bebas Neue';letter-spacing:.06em}
+.ev3 span{display:block;font:400 28px/1 'Bebas Neue'}
+.fade{animation:fd .45s ease both}@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- HOST ---------- */
+body.host{overflow:hidden}
+.h{height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:16px 28px 18px}
+.hbar{display:flex;align-items:center;gap:22px}
+.hbar .script{font-size:54px;transform:rotate(-3deg);white-space:nowrap}
+.hprog{flex:1;position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.12)}
+.hprog .f{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--pink);width:0}
+.hprog .m{position:absolute;top:-5px;bottom:-5px;width:2px;background:rgba(244,182,220,.55)}
+.clock{font:400 54px 'Bebas Neue';letter-spacing:.06em;min-width:150px;text-align:right}
+.clock.over{color:#ff7d6b}
+.hmain{display:grid;grid-template-columns:1fr;min-height:0}
+.hscreen{position:relative;overflow:hidden;background:var(--cream);color:var(--wine);border-radius:34px;padding:2.4vh 3vw;box-shadow:0 0 0 8px var(--tan),0 0 0 14px #3b1220,0 30px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0}
+.hscreen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(60,20,20,.07) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 120px rgba(120,50,30,.4)}
+.hscreen h1{font:400 min(13vh,9vw)/.9 'Bebas Neue';margin:0;text-shadow:4px 4px 0 var(--pink)}
+.hscreen .tag{font-size:15px;padding:6px 12px}
+.hscreen p{font:500 min(3.6vh,2.1vw)/1.35 'Barlow';max-width:1100px;margin:2vh 0 0}
+.bigch{font:400 min(38vh,22vw)/.9 'Bebas Neue';color:var(--pink);background:var(--deep);padding:.04em .3em;border-radius:30px;box-shadow:inset 0 0 0 6px #5a2a3a;text-shadow:0 0 40px rgba(244,182,220,.6)}
+.hrow{display:flex;gap:3vw;align-items:center;justify-content:center;width:100%}
+.qr{background:#fff;padding:14px;border-radius:18px;box-shadow:0 0 0 6px var(--wine)}
+.qr svg{display:block;width:min(34vh,24vw);height:auto}
+.url{font:700 min(3.4vh,2vw) 'Barlow';letter-spacing:.04em;margin-top:1.2vh;word-break:break-all}
+.tallyrow{display:flex;gap:2.4vw;width:100%;max-width:1100px;margin:2vh auto 0}
+.tl{flex:1;border-radius:20px;padding:1.6vh 1vw;background:rgba(74,26,40,.08)}
+.tl b{display:block;font:400 min(5vh,2.6vw) 'Bebas Neue';letter-spacing:.08em}
+.tl .num{font:400 min(13vh,7vw)/1 'Bebas Neue'}
+.tl .ctl{display:flex;gap:10px;justify-content:center;position:relative;z-index:3}
+.tl .ctl button{width:54px;height:54px;border-radius:50%;border:0;background:var(--wine);color:var(--pink);font:400 32px 'Bebas Neue'}
+.tl.s b,.tl.s .num{color:#1f8a6c}.tl.d b,.tl.d .num{color:#c47a07}.tl.c b,.tl.c .num{color:var(--red)}
+.lessonH{margin-top:2vh;padding:1.6vh 2vw;background:var(--wine);color:var(--cream);border-radius:18px;font:500 min(3.2vh,1.9vw)/1.35 "Barlow";max-width:1100px;margin-left:auto;margin-right:auto}
+.lessonH b{color:var(--pink)}
+.hnav{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.hnav .info{flex:1;font-size:15px;opacity:.85}
+.hnav button{width:auto;padding:10px 26px;font-size:22px}
+.skip{font-size:13px;opacity:.9}
+.ol{padding-left:1.1em;text-align:left;font:500 min(3.7vh,2.2vw)/1.35 'Barlow';max-width:1100px;margin:2vh 0 0;position:relative;z-index:2}
+.ol li{margin:1.2vh 0}.ol b{color:#a0316b}
+.notes{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+.notes h1{font:400 44px 'Yellowtail';color:var(--pink);margin:0 0 6px}
+.notes .st{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;margin:10px 0}
+.notes .st b{color:var(--pink)}
+.notes .t{font:400 22px 'Bebas Neue';letter-spacing:.08em;color:var(--tan)}
+.notes p{margin:4px 0 0;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ DATA ============ */
+const CARDS=[
+ {id:'t1',g:'T',name:'Smart building & data',sub:'Sensors, predictive maintenance, digital twin'},
+ {id:'t2',g:'T',name:'Flexible space',sub:'Hybrid timetables, rooms that change use'},
+ {id:'r1',g:'R',name:'Business continuity',sub:'Backup systems, redundancy, second suppliers'},
+ {id:'r2',g:'R',name:'Security & cyber',sub:'Access control, network segmentation, drills'},
+ {id:'s1',g:'S',name:'Energy retrofit',sub:'Insulation, heat pumps, solar, shading'},
+ {id:'s2',g:'S',name:'Circular & ESG reporting',sub:'Reused materials, CSRD-ready data'}
+];
+const GROUPS={T:'Trends',R:'Risk',S:'Sustainability'};
+const EVENTS=[
+ {n:1,ch:3,tag:'Climate · Energy',head:'Heat dome over Limburg',
+  body:'Maastricht stays above 38 °C for six days. The chillers in the teaching hotel and restaurant run flat out and the day-ahead electricity price triples overnight. By noon the guest rooms are past 28 °C.',
+  w:{t1:2,t2:1,r1:2,r2:0,s1:3,s2:1},th:[10,17],
+  out:{stable:'Load shifted to the cool hours, rooms held at 24 °C. Guests never noticed.',damaged:'Half the rooms close for two afternoons and the energy budget is gone by Thursday.',closed:'The building shuts for the week. Classes go online and the restaurant cancels every booking.'},
+  lesson:'Insulation and energy systems are also risk management. Sustainability pays out when the weather turns.',
+  ask:'Hands up if your building stayed stable. What did you bet on?'},
+ {n:2,ch:8,tag:'Risk · Digital',head:'The building goes offline',
+  body:'Ransomware hits the building management system in exam week. Access control, booking and climate control freeze, and the attackers entered through a connected sensor nobody had on the register.',
+  w:{t1:-1,t2:1,r1:3,r2:3,s1:0,s2:0},th:[8,14],
+  out:{stable:'Segmented network, manual fallback ready. Doors open on paper keys within the hour.',damaged:'Exams move to a different campus. Two days of manual workarounds and an angry client.',closed:'Nothing opens, nothing cools, nothing is booked. The press is already at the door.'},
+  lesson:'A trend is double-edged. Every sensor you add is also a door someone can try. Smart building money can cost you here.',
+  ask:'Who put coins on smart building? Did it help or hurt you?'},
+ {n:3,ch:5,tag:'Regulation · Supply',head:'The contractor folds',
+  body:'Your only specialist contractor for ventilation goes bankrupt, the same week the auditors ask for CSRD-ready data on energy and materials. Nobody can find the numbers.',
+  w:{t1:1,t2:0,r1:2,r2:0,s1:1,s2:3},th:[8,15],
+  out:{stable:'Second supplier already on contract, data export ready. The audit passes.',damaged:'Ventilation limps along on temporary units and the report goes in late with gaps.',closed:'No ventilation, no report. The inspector closes the kitchens.'},
+  lesson:'Reporting is operations, not paperwork. And a bottleneck supplier needs safeguards (Kraljic).',
+  ask:'Which of your six cards covered this one best?'}
+];
+const CAP=4,TOTAL=10;
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const emptyAlloc=()=>({t1:0,t2:0,r1:0,r2:0,s1:0,s2:0});
+function score(ev,a){return CARDS.reduce((s,c)=>s+(a[c.id]||0)*ev.w[c.id],0)}
+function maxScore(ev){let m=0,left=TOTAL;for(const w of Object.values(ev.w).sort((a,b)=>b-a)){const k=Math.min(CAP,left);m+=Math.max(w,0)*k;left-=k;if(left<=0)break}return m}
+function level(ev,s){return s<ev.th[0]?'closed':s<ev.th[1]?'damaged':'stable'}
+const LV={stable:'Stable',damaged:'Damaged',closed:'Closed'};
+function staticBurst(ms,cb){
+  if(reduce){cb&&cb();return}
+  const c=document.createElement('canvas');c.className='static';c.width=120;c.height=90;document.body.appendChild(c);
+  const g=c.getContext('2d'),id=g.createImageData(120,90),t0=performance.now();
+  (function f(t){for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255|0;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}
+    g.putImageData(id,0,0);if(t-t0<ms)requestAnimationFrame(f);else{c.remove();cb&&cb()}})(t0);
+}
+function tvHTML(inner,sub){
+  return `<div class="tv"><i class="ant a1"></i><i class="ant a2"></i>
+  <div class="tvbody"><div class="bezel"><div class="crt">${inner}</div></div>
+  <div class="side"><b class="knob" style="--r:25deg"></b><b class="knob" style="--r:-40deg"></b><div class="dials"><i></i><i></i></div><div class="grille"></div></div></div>
+  <div class="feet"><i></i><i></i></div></div>`;
+}
+
+/* ============ STUDENT APP ============ */
+let S=store.get('rf6',null)||{alloc:emptyAlloc(),locked:false,seen:[],screen:'intro',ev:0,ch:1,rev:[]};
+const save=()=>store.set('rf6',S);
+const used=()=>Object.values(S.alloc).reduce((a,b)=>a+b,0);
+
+function coinRow(left){let h='';for(let i=0;i<TOTAL;i++)h+=`<i class="coin ${i<left?'':'off'}"></i>`;return h}
+
+function vIntro(){
+  app.innerHTML=`<div class="wrap fade"><div class="hero"><div class="script">Resilience</div>
+  ${tvHTML(`<div><h2>Which building<br>survives?</h2><small>Hotel Management School · Maastricht</small></div>`)}
+  <div class="sign">Channel Six</div></div>
+  <p class="lead" style="text-align:center;margin-top:22px">You get 10 coins and six ways to protect the building. Then the news comes in.</p></div>
+  <div class="dock"><button class="btn" data-go="alloc">Tune in</button></div>`;
+}
+
+function vAlloc(){
+  const left=TOTAL-used();let h=`<div class="wrap fade"><div class="top"><div class="script">Your fund</div><div class="coins" title="coins left">${coinRow(left)}</div></div>
+  <p class="lead">Place all 10 coins across the six cards. Maximum ${CAP} on a single card. You can't buy everything.</p><div class="panel">`;
+  let last='';
+  for(const c of CARDS){
+    if(c.g!==last){h+=`<div class="grp"><b>${c.g}</b>${GROUPS[c.g]}</div>`;last=c.g}
+    const n=S.alloc[c.id];
+    h+=`<div class="row"><div class="rt"><b>${c.name}</b><small>${c.sub}</small></div>
+    <div><div class="step"><button data-c="${c.id}" data-d="-1" ${n<=0?'disabled':''} aria-label="remove coin">−</button><span class="n">${n}</span><button data-c="${c.id}" data-d="1" ${(n>=CAP||left<=0)?'disabled':''} aria-label="add coin">+</button></div>
+    <div class="pips">${Array.from({length:CAP},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></div></div>`;
+  }
+  h+=`</div></div><div class="dock"><button class="btn" data-go="lock" ${left?'disabled':''}>${left?left+' coin'+(left>1?'s':'')+' left':'Lock my fund'}</button></div>`;
+  app.innerHTML=h;
+}
+
+function vDial(msg){
+  const done=S.seen.length;
+  app.innerHTML=`<div class="wrap fade"><div class="top"><div class="script">On air</div></div>
+  <p class="lead">Fund locked. Wait for the Desk to announce a channel, then turn the dial and tune in.</p>
+  <div class="panel"><div class="chbox"><small>Channel</small><div class="bebas">0${S.ch}</div></div>
+  <div class="dialrow"><button data-ch="-1" aria-label="channel down">−</button><button data-ch="1" aria-label="channel up">+</button></div>
+  <div class="msg" id="msg">${msg||''}</div></div></div>
+  <div class="dock">${done?`<button class="btn ghost" style="margin-bottom:10px" data-go="report">My report</button>`:''}<button class="btn" data-go="tune">Tune in</button></div>`;
+}
+
+function vBulletin(ev){
+  app.innerHTML=`<div class="wrap fade"><div class="panel"><div class="breaking"><i></i>Breaking · Channel 0${ev.ch}</div>
+  <span class="tag">${ev.tag}</span><div class="head">${ev.head}</div><p class="body">${ev.body}</p></div></div>
+  <div class="dock"><button class="btn" data-go="result">Check my building</button></div>`;
+}
+
+function vResult(ev){
+  const s=score(ev,S.alloc),lv=level(ev,s),mx=maxScore(ev);
+  const pct=v=>Math.max(0,Math.min(100,v/mx*100));
+  const col={stable:'#2aa07f',damaged:'#f0b13e',closed:'#d94a3d'}[lv];
+  const bars=CARDS.map(c=>{const v=S.alloc[c.id]*ev.w[c.id];const cl=v>0?'pos':v<0?'neg':'zero';
+    return `<div class="bar ${cl}"><span>${c.name}</span><div><i style="width:${Math.min(100,Math.abs(v)/mx*260)}%"></i></div><em>${v>0?'+':''}${v}</em></div>`}).join('');
+  const more=S.seen.length<EVENTS.length;
+  app.innerHTML=`<div class="wrap fade"><div class="panel"><span class="tag">${ev.head}</span>
+  <div class="verdict v-${lv}">${LV[lv]}</div>
+  <div class="meter"><div class="fill" id="fill" style="width:0;background:${col}"></div>
+   <div class="tick" style="left:${pct(ev.th[0])}%"><span>Damaged</span></div><div class="tick" style="left:${pct(ev.th[1])}%"><span>Stable</span></div></div>
+  <div class="bars">${bars}</div>
+  <p class="outcome">${ev.out[lv]}</p>
+  <div class="lesson"><b>Takeaway.</b> ${ev.lesson}</div></div></div>
+  <div class="dock"><button class="btn" data-go="dial">Back to the dial</button></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('#fill');if(f)f.style.width=pct(s)+'%'}));
+}
+
+function vReport(){
+  const g={T:0,R:0,S:0};CARDS.forEach(c=>g[c.g]+=S.alloc[c.id]);
+  let title='The Balancer',line='You spread your bets. Steady, but no single crisis was your crisis.';
+  if(g.T>=6){title='The Futurist';line='You bet on technology and flexibility. Fast, connected, and exposed where the wires are.'}
+  else if(g.R>=6){title='The Fortress Keeper';line='You bet on protection. Hard to hurt, but did you leave the climate and the audit unguarded?'}
+  else if(g.S>=6){title='The Green Pioneer';line='You bet on sustainability. Strong against slow pressure, thin against a sudden attack.'}
+  const evs=EVENTS.map(ev=>{if(!S.seen.includes(ev.n))return `<div><b>0${ev.ch}</b><span>–</span></div>`;const lv=level(ev,score(ev,S.alloc));
+    return `<div><b>${ev.head.split(' ').slice(0,2).join(' ')}</b><span class="v-${lv}">${LV[lv]}</span></div>`}).join('');
+  const alloc=CARDS.map(c=>`<div class="bar pos"><span>${c.name}</span><div><i style="width:${S.alloc[c.id]/CAP*100}%"></i></div><em>${S.alloc[c.id]}</em></div>`).join('');
+  app.innerHTML=`<div class="wrap fade"><div class="panel badge"><span class="tag">Your Resilience Report</span><div class="script">${title}</div>
+  <p class="outcome">${line}</p><div class="ev3">${evs}</div><div class="bars" style="text-align:left">${alloc}</div></div>
+  <div class="panel" style="text-align:center"><div class="bebas" style="font-size:28px;color:var(--wine)">One last thing</div><p class="outcome">If you could take one coin back, where would it go next, and why?</p></div></div>
+  <div class="dock"><button class="btn" data-go="dial">Back to the dial</button></div>`;
+}
+
+function render(){
+  const y=scrollY;
+  ({intro:vIntro,alloc:vAlloc,dial:()=>vDial(S.msg),bulletin:()=>vBulletin(EVENTS[S.ev]),result:()=>vResult(EVENTS[S.ev]),report:vReport}[S.screen]||vIntro)();
+  window.scrollTo(0,S.screen==='alloc'?y:0);
+}
+function goto(sc){S.screen=sc;S.msg='';save();render()}
+
+function studentClick(e){
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){const id=b.dataset.c,d=+b.dataset.d;const n=S.alloc[id]+d;
+    if(n<0||n>CAP||(d>0&&used()>=TOTAL))return;S.alloc[id]=n;save();render();return}
+  if(b.dataset.ch){S.ch=((S.ch-1+ +b.dataset.ch+9)%9)+1;save();const el=$('.chbox .bebas');if(el)el.textContent='0'+S.ch;$('#msg').textContent='';return}
+  const go=b.dataset.go;if(!go)return;
+  if(go==='lock'){if(used()===TOTAL){S.locked=true;goto('dial')}return}
+  if(go==='tune'){
+    const ev=EVENTS.find(x=>x.ch===S.ch);
+    if(!ev){staticBurst(700,()=>{S.msg='No signal on this channel. Check the number the Desk gave you.';save();render()});return}
+    staticBurst(900,()=>{S.ev=ev.n-1;if(!S.seen.includes(ev.n))S.seen.push(ev.n);goto(S.seen.length&&S.revealed&&S.revealed[ev.n]?'result':'bulletin')});return}
+  if(go==='result'){S.revealed=S.revealed||{};S.revealed[S.ev+1]=true;goto('result');return}
+  goto(go);
+}
+
+/* ============ HOST CONSOLE ============ */
+const T=(m,s)=>m*60+s;
+function buildSteps(){
+  const st=[{k:'intro',at:T(0,0),label:'Open',say:'Show the QR. “You are the facility team of our own school. Open the link, ten coins, six cards, maximum four on one card.”'},
+   {k:'alloc',at:T(1,0),label:'Allocate',say:'Silence and thinking. Walk around. “Lock your fund when you are done. No talking yet.”'}];
+  const times=[[T(3,30),T(3,50),T(4,30)],[T(5,15),T(5,35),T(6,15)],[T(7,0),T(7,0),T(7,0)]];
+  EVENTS.forEach((ev,i)=>{const o=i===2;const t=times[i];
+    st.push({k:'tune',ev:i,opt:o,at:t[0],label:`Channel 0${ev.ch}`,say:`“Everybody, turn the dial to channel ${ev.ch}.” Wait for the static.`});
+    st.push({k:'news',ev:i,opt:o,at:t[1],label:ev.head,say:`Read the bulletin aloud, slowly. Then: “Check your building.”`});
+    st.push({k:'hands',ev:i,opt:o,at:t[2],label:'Hands up',say:`Count hands for Stable, Damaged, Closed (tap +). Ask: ${ev.ask} Then reveal the lesson.`});});
+  st.push({k:'wrap',at:T(7,0),label:'Debrief',say:'Three takeaways, 20 seconds each. Link to Kraljic, Six Capitals, CSRD from the module.'});
+  st.push({k:'exit',at:T(9,0),label:'Exit question',say:'Leave the question on screen while you thank them. Done at 10:00.'});
+  return st;
+}
+const STEPS=buildSteps();
+function host(){
+  document.body.classList.add('host');
+  let i=0,run=false,t0=0,acc=0,tally=[0,1,2].map(()=>({s:0,d:0,c:0})),showLesson=false;
+  const url=(location.origin&&location.origin!=='null'?location.origin:'')+location.pathname;
+  const el=()=>acc+(run?(Date.now()-t0)/1000:0);
+  function qr(){try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){return ''}}
+  function screen(){
+    const s=STEPS[i],ev=EVENTS[s.ev];
+    if(s.k==='intro')return `<h1 style="position:relative;z-index:2">Resilience Fund</h1><p style="position:relative;z-index:2">10 coins · 6 cards · max 4 per card · Hotel Management School</p>
+      <div class="hrow" style="margin-top:2vh;position:relative;z-index:2"><div class="qr">${qr()}</div><div><div class="tag">Open on your phone</div><div class="url">${url.replace(/^https?:\/\//,'')}</div></div></div>`;
+    if(s.k==='alloc')return `<div style="position:relative;z-index:2"><span class="tag">Phones out</span><h1 style="margin-top:2vh">Build your fund</h1><p>Ten coins. Six cards. Four per card at most.<br>Lock your fund when you are done.</p></div>`;
+    if(s.k==='tune')return `<div style="position:relative;z-index:2"><span class="tag">Turn the dial</span><p style="margin:1.5vh 0 2vh">Everybody, switch to channel</p><div class="bigch">0${ev.ch}</div></div>`;
+    if(s.k==='news')return `<div style="position:relative;z-index:2"><div class="tag" style="background:#d94a3d;color:#fff">● Breaking · ${ev.tag}</div><h1 style="margin-top:2vh">${ev.head}</h1><p>${ev.body}</p></div>`;
+    if(s.k==='hands'){const t=tally[s.ev];
+      const box=(c,k,l)=>`<div class="tl ${c}"><b>${l}</b><div class="num">${t[k]}</div><div class="ctl"><button data-t="${k}" data-d="-1">−</button><button data-t="${k}" data-d="1">+</button></div></div>`;
+      return `<div style="position:relative;z-index:2;width:100%"><span class="tag">${ev.head}</span><p style="margin-top:1.4vh">${ev.ask}</p>
+      <div class="tallyrow">${box('s','s','Stable')}${box('d','d','Damaged')}${box('c','c','Closed')}</div>
+      ${showLesson?`<div class="lessonH"><b>Takeaway.</b> ${ev.lesson}</div>`:`<p style="font-size:2.2vh;opacity:.6">press L to reveal the takeaway</p>`}</div>`}
+    if(s.k==='wrap')return `<div style="position:relative;z-index:2"><span class="tag">Takeaways</span><h1 style="margin-top:1.5vh;font-size:min(9vh,6vw)">What the building taught us</h1>
+      <ol class="ol"><li><b>A trend is double-edged.</b> Smart systems saved energy and opened a door to attackers.</li>
+      <li><b>Sustainability is resilience.</b> Retrofit and reporting protected the building from heat and audits.</li>
+      <li><b>Spread the risk, but not evenly.</b> One card showed up in every crisis: business continuity.</li>
+      <li><b>Safeguard the bottleneck.</b> Know your Kraljic quadrant before the contractor folds.</li></ol></div>`;
+    if(s.k==='exit')return `<div style="position:relative;z-index:2"><span class="tag">One last question</span><h1 style="margin-top:2vh;font-size:min(10vh,6.4vw)">Take one coin back.<br>Where does it go next, and why?</h1><p>Your report is on your phone. Thank you.</p></div>`;
+  }
+  function draw(){
+    const s=STEPS[i],e=el(),next=STEPS[i+1];
+    const marks=[1,2,3,4,5,6,7,8,9].map(m=>`<i class="m" style="left:${m*10}%"></i>`).join('');
+    app.innerHTML=`<div class="h"><div class="hbar"><div class="script">Channel 6</div><div class="hprog">${marks}<div class="f" style="width:${Math.min(100,e/600*100)}%"></div></div><div class="clock ${e>s.at+210&&!s.opt?'over':''}" id="clk">${fmt(e)}</div></div>
+    <div class="hmain"><div class="hscreen">${screen()}</div></div>
+    <div class="hnav"><button class="btn ghost" data-n="-1">Back</button>
+    <div class="info">${i+1}/${STEPS.length} · ${s.label}${s.opt?' (bonus: skip if behind)':''} · target ${fmt(s.at)}${next?' · next '+fmt(next.at):''}</div>
+    ${s.opt?'<button class="btn ghost skip" data-n="skip">Skip bonus</button>':''}
+    <button class="btn ghost" data-n="run">${run?'Pause':'Start'} timer</button><button class="btn" data-n="1">Next</button></div></div>`;
+  }
+  function tick(){const c=$('#clk');if(c)c.textContent=fmt(el());const f=$('.hprog .f');if(f)f.style.width=Math.min(100,el()/6)+'%'}
+  function go(d){i=Math.max(0,Math.min(STEPS.length-1,i+d));showLesson=false;draw()}
+  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.t){const t=tally[STEPS[i].ev];t[b.dataset.t]=Math.max(0,t[b.dataset.t]+ +b.dataset.d);draw();return}
+    const n=b.dataset.n;if(!n)return;
+    if(n==='run'){if(run){acc+=(Date.now()-t0)/1000;run=false}else{t0=Date.now();run=true}draw();return}
+    if(n==='skip'){while(STEPS[i].opt&&i<STEPS.length-1)i++;showLesson=false;draw();return}
+    go(+n)});
+  addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='l'||e.key==='L'){showLesson=!showLesson;draw()}
+    else if(e.key===' '){e.preventDefault();if(run){acc+=(Date.now()-t0)/1000;run=false}else{t0=Date.now();run=true}draw()}});
+  setInterval(tick,500);draw();
+}
+
+/* ============ PRESENTER NOTES (open on phone: add #notes) ============ */
+function notes(){
+  document.body.style.overflow='auto';
+  app.innerHTML=`<div class="notes"><h1>Presenter notes</h1><p class="kicker" style="text-align:left">Projector: add #host to the link · Phone: add #notes</p>
+  ${STEPS.map(s=>`<div class="st"><div class="t">${fmt(s.at)} · ${s.label}${s.opt?' (bonus)':''}</div><p>${s.say}</p></div>`).join('')}
+  <div class="st"><div class="t">Keep to yourself</div><p>A portfolio that is stable in all three: Business continuity 4, Energy retrofit 3, Circular and ESG 2, Security 1. Continuity shows up in every crisis. Smart building has a negative weight in the cyber event.</p></div>
+  <div class="st"><div class="t">If time runs out</div><p>Skip the bonus channel 05. Cut the debrief to two takeaways. Never cut the exit question.</p></div>
+  <div class="st"><div class="t">If the Wi-Fi fails</div><p>Students can still play offline once the page has loaded. Nothing is sent anywhere.</p></div></div>`;
+}
+
+/* ============ ROUTE ============ */
+const hash=location.hash.toLowerCase();
+if(hash==='#host')host();
+else if(hash==='#notes')notes();
+else{app.addEventListener('click',studentClick);if(!S.alloc)S.alloc=emptyAlloc();render()}
+addEventListener('hashchange',()=>location.reload());
+</script>
+</body>
+</html>
