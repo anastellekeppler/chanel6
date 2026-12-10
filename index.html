@@ -440,6 +440,7 @@ function notes(){
 }
 
 /* ============ ROUTE ============ */
+if(location.hash.toLowerCase()==='#reset'){try{localStorage.removeItem('rf6')}catch(e){}location.replace(location.pathname)}
 const hash=location.hash.toLowerCase();
 if(hash==='#host')host();
 else if(hash==='#notes')notes();
